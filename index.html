@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Artisan Grove | Handcrafted Goods</title>
+  <!-- Tailwind CSS v3 + Font Awesome 6 (free icons) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: elegant serif + modern sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .logo-font, .serif {
+      font-family: 'Playfair Display', serif;
+    }
+    body {
+      background: #fefaf5;
+    }
+    /* smooth transition for cart slide-over */
+    .cart-transition {
+      transition: transform 0.3s ease-in-out, opacity 0.2s;
+    }
+    .cart-hidden {
+      transform: translateX(100%);
+    }
+    .cart-visible {
+      transform: translateX(0);
+    }
+    .backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .hover-scale-img {
+      transition: transform 0.5s ease;
+    }
+    .group:hover .hover-scale-img {
+      transform: scale(1.05);
+    }
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1e6dc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b87c4f;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="antialiased text-stone-800">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-4 flex items-center justify-between">
+      <!-- logo -->
+      <div class="flex items-center gap-2">
+        <i class="fas fa-hands fa-lg text-amber-700"></i>
+        <span class="logo-font text-2xl font-semibold tracking-tight text-stone-800">Artisan<span class="text-amber-700">Grove</span></span>
+      </div>
+      
+      <!-- desktop nav links (simple) -->
+      <nav class="hidden md:flex space-x-8 text-stone-600 font-medium">
+        <a href="#" class="hover:text-amber-700 transition">Home</a>
+        <a href="#" class="hover:text-amber-700 transition">Shop</a>
+        <a href="#" class="hover:text-amber-700 transition">Journal</a>
+        <a href="#" class="hover:text-amber-700 transition">About</a>
+      </nav>
+      
+      <!-- icons: cart + user -->
+      <div class="flex items-center gap-4">
+        <button class="relative text-stone-700 hover:text-amber-700 transition text-xl" id="cartIconBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCountBadge" class="absolute -top-2 -right-3 bg-amber-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+        </button>
+        <button class="hidden md:block text-stone-700 hover:text-amber-700 transition text-xl"><i class="far fa-user"></i></button>
+        <button class="md:hidden text-stone-700 text-xl"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION (artisan vibe) ===================== -->
+  <section class="relative bg-gradient-to-r from-amber-50 to-stone-100 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
+      <div class="flex-1 text-center md:text-left">
+        <p class="text-amber-600 font-semibold tracking-wide uppercase text-sm">Handcrafted with soul</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-stone-800 mt-3 serif">Where heritage<br>meets modern hands</h1>
+        <p class="text-stone-500 mt-5 max-w-md mx-auto md:mx-0">Ceramics, woodwork, textiles & more — each piece tells a story of artisan mastery. Ethically sourced, timeless design.</p>
+        <div class="mt-8 flex gap-4 justify-center md:justify-start">
+          <button class="bg-amber-800 hover:bg-amber-900 text-white px-8 py-3 rounded-full font-medium shadow-md transition flex items-center gap-2">Explore collection <i class="fas fa-arrow-right text-sm"></i></button>
+          <button class="border border-amber-700 text-amber-800 px-8 py-3 rounded-full font-medium hover:bg-amber-50 transition">Learn more</button>
+        </div>
+      </div>
+      <div class="flex-1 flex justify-center">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&auto=format" alt="Artisan pottery" class="rounded-2xl shadow-2xl object-cover w-full max-w-md h-auto border-4 border-white/70">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCT GRID ===================== -->
+  <section class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+    <div class="flex flex-col sm:flex-row justify-between items-baseline border-b border-amber-200 pb-5 mb-10">
+      <div>
+        <h2 class="text-3xl serif font-semibold text-stone-800">Curated goods</h2>
+        <p class="text-stone-500 mt-1">Timeless pieces made by independent artisans</p>
+      </div>
+      <div class="flex gap-2 mt-3 sm:mt-0">
+        <span class="text-sm bg-amber-100 px-3 py-1 rounded-full">✨ 12 artisanal pieces</span>
+      </div>
+    </div>
+
+    <div id="productsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- products injected dynamically with JS -->
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-stone-900 text-stone-300 mt-20 py-12">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-white mb-4"><i class="fas fa-hands"></i><span class="logo-font text-xl">ArtisanGrove</span></div>
+        <p class="text-sm">Celebrating slow craftsmanship and ethical design. Every purchase supports local artisans worldwide.</p>
+      </div>
+      <div><h4 class="font-semibold text-white mb-3">Shop</h4><ul class="space-y-2 text-sm"><li>Ceramics</li><li>Woodworking</li><li>Textiles</li><li>Metalwork</li></ul></div>
+      <div><h4 class="font-semibold text-white mb-3">Support</h4><ul class="space-y-2 text-sm"><li>FAQs</li><li>Shipping & Returns</li><li>Gift Cards</li><li>Contact</li></ul></div>
+      <div><h4 class="font-semibold text-white mb-3">Newsletter</h4><p class="text-sm">Get artisan stories + 10% off your first order.</p><div class="flex mt-3"><input type="email" placeholder="Your email" class="bg-stone-800 px-3 py-2 rounded-l-md w-full text-sm"><button class="bg-amber-700 px-4 py-2 rounded-r-md text-white text-sm"><i class="fas fa-paper-plane"></i></button></div></div>
+    </div>
+    <div class="text-center text-stone-500 text-xs pt-10 border-t border-stone-800 mt-8 max-w-7xl mx-auto">© 2025 Artisan Grove — Heritage & Harmony</div>
+  </footer>
+
+  <!-- ===================== CART SIDEBAR (Shopify style) ===================== -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 opacity-0 invisible transition-all duration-300"></div>
+  <div id="cartSidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col cart-hidden cart-transition">
+    <div class="flex justify-between items-center p-5 border-b border-amber-100">
+      <h3 class="text-xl font-semibold flex items-center gap-2"><i class="fas fa-shopping-bag text-amber-700"></i> Your cart</h3>
+      <button id="closeCartBtn" class="text-stone-500 hover:text-stone-800 text-2xl">&times;</button>
+    </div>
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- dynamic cart items -->
+      <div class="text-center text-stone-400 py-12">Your cart feels like a quiet gallery — add some artisan magic.</div>
+    </div>
+    <div class="border-t border-amber-100 p-5 bg-stone-50">
+      <div class="flex justify-between text-lg font-semibold mb-4"><span>Subtotal</span><span id="cartTotalPrice">$0.00</span></div>
+      <p class="text-xs text-stone-500 mb-4">Shipping & taxes calculated at checkout ✨</p>
+      <button class="w-full bg-amber-800 hover:bg-amber-900 text-white py-3 rounded-full font-semibold transition flex items-center justify-center gap-2">Checkout <i class="fas fa-lock text-sm"></i></button>
+      <button id="clearCartBtn" class="w-full mt-3 text-stone-500 text-sm hover:text-amber-700 transition">Clear cart</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- PRODUCT DATA (artisan goods, shopify-style) ----------
+    const products = [
+      { id: 1, name: "Rustic Earth Mug", price: 38.00, image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&auto=format", category: "Ceramic", badge: "Hand-thrown" },
+      { id: 2, name: "Walnut Serving Board", price: 62.00, image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&auto=format", category: "Woodwork", badge: "Natural Oil" },
+      { id: 3, name: "Linen Woven Throw", price: 89.00, image: "https://images.unsplash.com/photo-1618354691551-44de113f0164?w=400&auto=format", category: "Textiles", badge: "Organic Linen" },
+      { id: 4, name: "Hammered Copper Mug", price: 45.00, image: "https://images.unsplash.com/photo-1574781330855-d0db8cc6a4b9?w=400&auto=format", category: "Metalwork", badge: "Artisan Patina" },
+      { id: 5, name: "Speckled Stone Vase", price: 54.00, image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=400&auto=format", category: "Ceramic", badge: "Glaze Finish" },
+      { id: 6, name: "Hand-carved Spoons (Set of 3)", price: 34.00, image: "https://images.unsplash.com/photo-1585504198199-20277593b61f?w=400&auto=format", category: "Woodwork", badge: "Zero Waste" }
+    ];
+
+    // ---------- CART STATE ----------
+    let cart = [];  // each item: { id, name, price, quantity, image }
+
+    // DOM elements
+    const productsContainer = document.getElementById('productsContainer');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const cartTotalPriceSpan = document.getElementById('cartTotalPrice');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const openCartBtn = document.getElementById('cartIconBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+
+    // Helper: save cart to localStorage (optional)
+    function saveCartToLocal() {
+      localStorage.setItem('artisanCart', JSON.stringify(cart));
+    }
+    function loadCartFromLocal() {
+      const stored = localStorage.getItem('artisanCart');
+      if (stored) {
+        try {
+          cart = JSON.parse(stored);
+        } catch(e) { cart = []; }
+      } else cart = [];
+      renderCartUI();
+      updateCartBadge();
+    }
+
+    // update badge count
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountBadge.innerText = totalItems;
+      cartCountBadge.classList.toggle('hidden', totalItems === 0);
+    }
+
+    // render cart sidebar items + total
+    function renderCartUI() {
+      if (!cartItemsList) return;
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = `<div class="text-center text-stone-400 py-12 flex flex-col items-center gap-2"><i class="fas fa-store text-4xl opacity-50"></i><p>Your cart is empty.<br>Add some handcrafted treasures.</p></div>`;
+        cartTotalPriceSpan.innerText = `$0.00`;
+        updateCartBadge();
+        return;
+      }
+
+      let total = 0;
+      let html = '';
+      cart.forEach((item, idx) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        html += `
+          <div class="flex gap-4 border-b border-stone-100 pb-4" data-cart-index="${idx}">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg shadow-sm">
+            <div class="flex-1">
+              <div class="flex justify-between">
+                <h4 class="font-semibold text-stone-800">${item.name}</h4>
+                <span class="font-medium text-amber-800">$${itemTotal.toFixed(2)}</span>
+              </div>
+              <p class="text-sm text-stone-500">$${item.price.toFixed(2)} each</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button class="cart-qty-decr text-stone-500 hover:text-amber-700 border px-2 rounded-md" data-id="${item.id}">-</button>
+                <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                <button class="cart-qty-incr text-stone-500 hover:text-amber-700 border px-2 rounded-md" data-id="${item.id}">+</button>
+                <button class="cart-remove-item ml-auto text-xs text-red-500 hover:text-red-700" data-id="${item.id}"><i class="far fa-trash-alt"></i> Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      cartItemsList.innerHTML = html;
+      cartTotalPriceSpan.innerText = `$${total.toFixed(2)}`;
+      updateCartBadge();
+
+      // attach event listeners to dynamic cart buttons
+      document.querySelectorAll('.cart-qty-decr').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(btn.getAttribute('data-id'));
+          updateQuantity(productId, -1);
+        });
+      });
+      document.querySelectorAll('.cart-qty-incr').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(btn.getAttribute('data-id'));
+          updateQuantity(productId, 1);
+        });
+      });
+      document.querySelectorAll('.cart-remove-item').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const productId = parseInt(btn.getAttribute('data-id'));
+          removeItemFromCart(productId);
+        });
+      });
+    }
+
+    function updateQuantity(productId, delta) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        const newQty = existing.quantity + delta;
+        if (newQty <= 0) {
+          cart = cart.filter(item => item.id !== productId);
+        } else {
+          existing.quantity = newQty;
+        }
+        renderCartUI();
+        saveCartToLocal();
+      }
+    }
+
+    function removeItemFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      renderCartUI();
+      saveCartToLocal();
+    }
+
+    // add to cart logic
+    function addToCart(product) {
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      renderCartUI();
+      saveCartToLocal();
+      // subtle animation: open cart drawer automatically to mimic modern shopify feel?
+      openCartDrawer();
+    }
+
+    // clear entire cart
+    function clearCart() {
+      cart = [];
+      renderCartUI();
+      saveCartToLocal();
+    }
+
+    // drawer open/close
+    function openCartDrawer() {
+      cartSidebar.classList.remove('cart-hidden');
+      cartSidebar.classList.add('cart-visible');
+      cartBackdrop.classList.remove('invisible', 'opacity-0');
+      cartBackdrop.classList.add('opacity-100', 'visible');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCartDrawer() {
+      cartSidebar.classList.add('cart-hidden');
+      cartSidebar.classList.remove('cart-visible');
+      cartBackdrop.classList.add('invisible', 'opacity-0');
+      cartBackdrop.classList.remove('opacity-100', 'visible');
+      document.body.style.overflow = '';
+    }
+
+    // render product grid
+    function renderProducts() {
+      if (!productsContainer) return;
+      productsContainer.innerHTML = products.map(product => `
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-amber-50">
+          <div class="relative overflow-hidden h-64">
+            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover-scale-img transition-transform duration-500">
+            <span class="absolute top-3 left-3 bg-amber-700/80 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm">${product.badge}</span>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-start">
+              <div>
+                <h3 class="font-semibold text-xl text-stone-800">${product.name}</h3>
+                <p class="text-sm text-amber-600 mt-1">${product.category}</p>
+              </div>
+              <span class="text-lg font-bold text-stone-800">$${product.price.toFixed(2)}</span>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="add-to-cart-btn w-full bg-stone-800 hover:bg-amber-800 text-white py-2.5 rounded-full text-sm font-medium transition flex items-center justify-center gap-2" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">
+                <i class="fas fa-bag-shopping"></i> Add to cart
+              </button>
+              <button class="w-10 h-10 rounded-full border border-stone-300 flex items-center justify-center hover:bg-amber-50 transition"><i class="far fa-heart text-stone-500"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // attach event listeners to all "add to cart" buttons
+      document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          const name = btn.getAttribute('data-name');
+          const price = parseFloat(btn.getAttribute('data-price'));
+          const image = btn.getAttribute('data-image');
+          const product = { id, name, price, image };
+          addToCart(product);
+          // micro feedback: brief visual effect
+          btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fas fa-bag-shopping"></i> Add to cart';
+          }, 1000);
+        });
+      });
+    }
+
+    // event binding for cart toggles
+    function bindCartEvents() {
+      if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
+      if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+      if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
+      if (clearCartBtn) clearCartBtn.addEventListener('click', () => {
+        clearCart();
+      });
+      // escape key close
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && cartSidebar && cartSidebar.classList.contains('cart-visible')) {
+          closeCartDrawer();
+        }
+      });
+    }
+
+    // initial load
+    function init() {
+      loadCartFromLocal();
+      renderProducts();
+      bindCartEvents();
+    }
+
+    init();
+  </script>
+</body>
+</html>
